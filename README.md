@@ -209,7 +209,7 @@ The code uses the [MIT license](LICENSE). The backups in `assets/` belong to the
 
 ```bash
 pip install pyyaml
-git clone --depth 1 --branch v1.31.0 https://github.com/SVN11X/standards .standards
+git clone --depth 1 --branch v1.32.1 https://github.com/SVN11X/standards .standards
 python .standards/scripts/standard.py agents .
 python .standards/scripts/standard.py check .
 ```
