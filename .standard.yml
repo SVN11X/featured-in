@@ -8,8 +8,7 @@ setup: done
 license: MIT
 content_language: en
 github:
-  description: Archive of third-party publications that mention, interview or feature Sebastián Valderas, kept as validated
-    data with local backups.
+  description: Reúne lo que otros han publicado sobre Sebastián Valderas, con el enlace al original de cada publicación.
   homepage: ''
   topics:
   - software
