@@ -11,7 +11,7 @@ The owner asked for the approach with the cleanest Git diffs. Other repositories
 
 ## Decision
 
-Each mention is one JSON file in `data/mentions/`. `scripts/build_readme.py` compiles them into `data/mentions.json`, `README.md` and `.lycheeignore`, and the three are committed.
+Each mention is one JSON file in `data/mentions/`. `scripts/build_readme.py` compiles them into `data/mentions.json`, `README.md`, `README.en.md` and `.lycheeignore`, and all of them are committed.
 
 ## Alternatives considered
 

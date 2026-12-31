@@ -1,5 +1,10 @@
 {
   "en": {
+    "switch": "[Leer esta página en español](README.md)",
+    "summaries_note": "",
+    "badge_names": {},
+    "standard_title": "Standard",
+    "standard": "`AGENTS.md` is generated, so do not edit it by hand. To regenerate it or run the check locally:",
     "title": "Featured in",
     "intro": "Publications by third parties that mention, interview or feature {name}, and a separate list about the UTEM Robotics Club. Each entry links to the original and, when there is one, to a backup.",
     "appearances": ["appearance", "appearances"],
@@ -30,8 +35,13 @@
     }
   },
   "es": {
+    "switch": "[Read this page in English](README.en.md)",
+    "summaries_note": "Los resúmenes de cada publicación están en inglés.",
+    "badge_names": {"press": "Prensa", "other": "Otra"},
+    "standard_title": "Estándar del repositorio",
+    "standard": "`AGENTS.md` se genera, así que no se edita a mano. Para regenerarlo o ejecutar la revisión en tu computador:",
     "title": "Apariciones",
-    "intro": "Publicaciones de terceros que mencionan, entrevistan o destacan a {name}, y una lista aparte sobre el Club de Robótica UTEM. Cada entrada enlaza al original y, cuando existe, a un respaldo.",
+    "intro": "Esta página reúne lo que otros han publicado sobre {name}, como noticias, entrevistas y publicaciones en redes sociales, con una lista aparte sobre el Club de Robótica UTEM. Cada entrada lleva al original y, cuando existe, a una copia guardada.",
     "appearances": ["aparición", "apariciones"],
     "about_club": "sobre el club",
     "platforms": ["plataforma", "plataformas"],

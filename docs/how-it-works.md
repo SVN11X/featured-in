@@ -16,7 +16,7 @@ flowchart LR
   records --> validate[validate.py]
   assets --> validate
   validate --> build[build_readme.py]
-  build --> readme[README.md]
+  build --> readme[README.md and README.en.md]
   build --> json[data/mentions.json]
   build --> ignore[.lycheeignore]
 ```
@@ -33,10 +33,10 @@ flowchart LR
 - `schemas/mention.schema.json`: the shape of a record.
 - `scripts/archive_mentions.py`: finds or requests the Wayback Machine copies.
 - `scripts/validate.py`: the schema, plus unique ids, matching names and assets that exist.
-- `scripts/build_readme.py`: writes the README, the compiled JSON and the list of links that the standard's link checker must skip.
+- `scripts/build_readme.py`: writes the README in Spanish and English, the compiled JSON and the list of links that the standard's link checker must skip.
 - `scripts/find_mentions.py`: the automatic search. `data/config.json` holds the names, sites and exclusions.
 - `.github/workflows/find-mentions.yml`: runs the search every week.
-- `templates/README.md.j2`: the design of the page.
+- `templates/README.md.j2`: the design of the page, with its fixed words in `templates/labels.json`.
 - `.github/workflows/ci.yml`: runs every check.
 - `.github/workflows/update-readme.yml`: repairs the generated files on `main`.
 

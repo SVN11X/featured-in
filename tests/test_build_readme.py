@@ -1,13 +1,12 @@
 import json
 import re
 
-import pytest
 from build_readme import build, outdated, render_all
 
 
 def test_build_repairs_outdated_files(repo, add, make_record):
     add(make_record())
-    assert outdated(repo) == ["README.md", "data/mentions.json", ".lycheeignore"]
+    assert outdated(repo) == ["README.md", "README.en.md", "data/mentions.json", ".lycheeignore"]
     build(repo)
     assert outdated(repo) == []
     assert build(repo) == []
@@ -24,7 +23,7 @@ def test_mentions_are_sorted_newest_first(repo, add, make_record):
 def test_counters_and_highlights(repo, add, make_record):
     add(make_record(title="Newest", featured=True, platform="linkedin"))
     add(make_record(id="2025-03-old", date="2025-03-04", title="Older"))
-    readme = render_all(repo)["README.md"]
+    readme = render_all(repo)["README.en.md"]
     assert "**2** appearances · **2** platforms" in readme
     highlights = readme.split("## Highlights")[1].split("## About Sebastián Valderas")[0]
     assert "Newest" in highlights
@@ -37,7 +36,7 @@ def test_counters_and_highlights(repo, add, make_record):
 def test_club_is_apart_and_does_not_count_as_an_appearance(repo, add, make_record):
     add(make_record(title="Mine"))
     add(make_record(id="2026-06-club", date="2026-06-01", title="Club", subject="club", platform="press"))
-    readme = render_all(repo)["README.md"]
+    readme = render_all(repo)["README.en.md"]
     assert "**1** appearance · **1** platform · **1** about the club" in readme
     owner, club = readme.split("## About the UTEM Robotics Club")
     assert "Mine" in owner
@@ -48,7 +47,7 @@ def test_club_is_apart_and_does_not_count_as_an_appearance(repo, add, make_recor
 def test_links_to_original_and_backups(repo, add, make_record):
     folder = "assets/2026/2026-05-talk"
     add(make_record(assets={"pdf": f"{folder}/document.pdf", "screenshots": [f"{folder}/a.png", f"{folder}/b.png"]}))
-    readme = render_all(repo)["README.md"]
+    readme = render_all(repo)["README.en.md"]
     assert "[Original](<https://example.com/talk>)" in readme
     assert "[Web archive](<https://example.com/archive/talk>)" in readme
     assert f"[PDF]({folder}/document.pdf)" in readme
@@ -57,23 +56,30 @@ def test_links_to_original_and_backups(repo, add, make_record):
 
 def test_text_cannot_inject_markup(repo, add, make_record):
     add(make_record(title="[a](b) <img src=x>"))
-    readme = render_all(repo)["README.md"]
+    readme = render_all(repo)["README.en.md"]
     assert r"\[a\](b) \<img src=x\>" in readme
 
 
 def test_empty_repository_renders(repo):
     files = render_all(repo)
-    assert "No publications yet." in files["README.md"]
+    assert "No publications yet." in files["README.en.md"]
+    assert "Todavía no hay publicaciones." in files["README.md"]
     assert "## Highlights" not in files["README.md"]
     assert files["data/mentions.json"] == "[]\n"
 
 
-@pytest.mark.parametrize(("language", "expected"), [("en", "## About Sebastián"), ("es", "## Sobre Sebastián")])
-def test_language_comes_from_the_config(repo, add, make_record, language, expected):
-    path = repo / "data" / "config.json"
-    path.write_text(json.dumps({**json.loads(path.read_text(encoding="utf-8")), "language": language}))
-    add(make_record())
-    assert expected in render_all(repo)["README.md"]
+def test_one_page_per_language_linking_to_each_other(repo, add, make_record):
+    add(make_record(platform="press"))
+    files = render_all(repo)
+    spanish, english = files["README.md"], files["README.en.md"]
+    assert spanish.splitlines()[1] == "[Read this page in English](README.en.md)"
+    assert english.splitlines()[1] == "[Leer esta página en español](README.md)"
+    assert "## Sobre Sebastián Valderas" in spanish
+    assert "## About Sebastián Valderas" in english
+    assert "Los resúmenes de cada publicación están en inglés." in spanish
+    assert "![Prensa]" in spanish
+    assert "![Press]" in english
+    assert "Why it matters." in spanish
 
 
 def test_third_party_links_are_ignored_by_the_link_checker(repo, add, make_record):

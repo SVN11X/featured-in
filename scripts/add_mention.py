@@ -279,7 +279,7 @@ def main() -> int:
     except (KeyboardInterrupt, EOFError):
         print("\nCancelled. Nothing was saved.", file=sys.stderr)
         return 1
-    print(f"Added {path.relative_to(ROOT).as_posix()} and rebuilt README.md")
+    print(f"Added {path.relative_to(ROOT).as_posix()} and rebuilt README.md and README.en.md")
     if args.from_issue:
         close_issue(args.from_issue)
     return 0

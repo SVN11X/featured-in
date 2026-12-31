@@ -21,7 +21,7 @@ In a new terminal, run only the second line.
    python scripts/add_mention.py
    ```
 
-3. Commit and push. The command already validated the data and rebuilt `README.md`.
+3. Commit and push. The command already validated the data and rebuilt `README.md` and `README.en.md`.
 
    ```powershell
    git add .
@@ -93,9 +93,9 @@ python scripts/build_readme.py
 
 If you edit a file on the GitHub website, a workflow rebuilds the page after the change reaches `main`. A pull request with outdated files fails the CI, so rebuild before you open one.
 
-## Change the name or language of the page
+## Change the name or the words of the page
 
-Edit `data/config.json` and rebuild. `language` accepts `en` or `es`. The titles and summaries stay as you wrote them.
+The page is built twice, `README.md` in Spanish and `README.en.md` in English. Edit the name in `data/config.json` or the fixed words in `templates/labels.json`, then rebuild. The titles and summaries are the same in both pages, as you wrote them. Write summaries in English, because the Spanish page says they are.
 
 ## Check everything
 

@@ -53,7 +53,7 @@ If the task contradicts the goals or a decision, treat it as red and say so.
 - `data/`: extra folder declared in .standard.yml. Source of truth, one JSON file per mention, plus the compiled mentions.json that other repositories read.
 - `schemas/`: extra folder declared in .standard.yml. JSON Schema that every mention must pass.
 - `assets/`: extra folder declared in .standard.yml. Local backups of each publication (screenshots, PDF and thumbnail), so a dead link does not lose the content.
-- `templates/`: extra folder declared in .standard.yml. Jinja2 template and labels that render README.md.
+- `templates/`: extra folder declared in .standard.yml. Jinja2 template and labels that render README.md and README.en.md.
 - Files created by the official tool of a language or framework are allowed where the tool puts them. Declare any other top-level folder in .standard.yml under extra_folders, with a reason.
 
 ## Fixed rules
