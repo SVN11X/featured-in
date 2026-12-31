@@ -1,4 +1,6 @@
-"""Build README.md, data/mentions.json and .lycheeignore. Usage: python scripts/build_readme.py [--check]
+"""Build README.md (Spanish), README.en.md (English), data/mentions.json and .lycheeignore.
+
+Usage: python scripts/build_readme.py [--check]
 
 Exit codes: 0 when done or in sync, 1 when the data is invalid or a file is out of date, 2 for wrong arguments.
 """
@@ -18,6 +20,8 @@ from validate import validate
 
 log = logging.getLogger("build_readme")
 
+PAGES = {"README.md": "es", "README.en.md": "en"}
+
 
 def escape_markdown(text: str) -> str:
     """Keep titles and summaries literal, so a bracket or an HTML tag cannot break the page."""
@@ -30,7 +34,7 @@ def by_year(mentions: list[dict], subject: str) -> list[tuple[str, list[dict]]]:
     return [(year, list(group)) for year, group in groupby(chosen, key=lambda mention: mention["date"][:4])]
 
 
-def render_readme(mentions: list[dict], config: dict, root: Path = ROOT) -> str:
+def render_readme(mentions: list[dict], config: dict, language: str, root: Path = ROOT) -> str:
     """Render the page from data only. It never reads the clock, so equal data gives an equal file."""
     templates = root / "templates"
     labels = json.loads((templates / "labels.json").read_text(encoding="utf-8"))
@@ -45,7 +49,7 @@ def render_readme(mentions: list[dict], config: dict, root: Path = ROOT) -> str:
     platforms = Counter(mention["platform"] for mention in mentions if mention["subject"] == "owner")
     text = environment.get_template("README.md.j2").render(
         config=config,
-        labels=labels[config["language"]],
+        labels=labels[language],
         mentions=mentions,
         featured=[mention for mention in mentions if mention["featured"]],
         owner=by_year(mentions, "owner"),
@@ -70,7 +74,7 @@ def render_all(root: Path = ROOT) -> dict[str, str]:
     mentions = load_mentions(root)
     config = json.loads((root / "data" / "config.json").read_text(encoding="utf-8"))
     return {
-        "README.md": render_readme(mentions, config, root),
+        **{name: render_readme(mentions, config, language, root) for name, language in PAGES.items()},
         "data/mentions.json": to_json(mentions),
         ".lycheeignore": render_link_ignore(mentions),
     }
@@ -96,7 +100,7 @@ def build(root: Path = ROOT) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build README.md, data/mentions.json and .lycheeignore from data/mentions/.",
+        description="Build README.md, README.en.md, data/mentions.json and .lycheeignore from data/mentions/.",
         epilog="Exit codes: 0 done or in sync, 1 invalid data or files out of date, 2 wrong arguments.",
     )
     parser.add_argument("--check", action="store_true", help="write nothing, fail when a file is out of date")

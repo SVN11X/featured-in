@@ -1,6 +1,6 @@
 # Identity of this repository for the standard.
 # After editing, run: python .standards/scripts/standard.py agents .
-standard: SVN11X/standards@v1.31.0
+standard: SVN11X/standards@v1.32.1
 owner: SVN11X
 name: featured-in
 profile: software
@@ -24,7 +24,7 @@ extra_folders:
   data: Source of truth, one JSON file per mention, plus the compiled mentions.json that other repositories read.
   schemas: JSON Schema that every mention must pass.
   assets: Local backups of each publication (screenshots, PDF and thumbnail), so a dead link does not lose the content.
-  templates: Jinja2 template and labels that render README.md.
+  templates: Jinja2 template and labels that render README.md and README.en.md.
 skills:
 - repo-improve
 - code-review
